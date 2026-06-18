@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigehban Company - Quarantine Area</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Top Navigation Header */
+        .main-header {
+            background-color: #1a365d;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        /* Light Pink Informational Alert Banner matching image_ffc13d.png */
+        .quarantine-notice-banner {
+            background-color: #ffeef0;
+            color: #dc3545;
+            border-bottom: 1px solid #f8d7da;
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        /* Grey Department Indicator Banner matching image_ffc13d.png */
+        .section-title-grey {
+            background-color: #6b7280;
+            color: #ffffff;
+            padding: 8px 20px;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        /* Metadata Section Labels (Green style from spreadsheet) */
+        .meta-label {
+            font-size: 0.74rem;
+            color: #16a34a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .meta-value {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.85rem;
+        }
+        .value-blue {
+            color: #2563eb;
+            font-weight: 700;
+        }
+        
+        /* Dropdown Custom Action Control */
+        .custom-dropdown-action {
+            min-width: 210px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Submit Action Pill Button */
+        .btn-submit-blue {
+            background-color: #2b6cb0;
+            color: white;
+            padding: 12px 45px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+        }
+        .btn-submit-blue:hover {
+            background-color: #1a4975;
+            color: white;
+            box-shadow: 0 6px 12px rgba(43, 108, 176, 0.3);
+        }
+
+        /* Desktop Strict Single-Row Alignment Constraint */
+        @media (min-width: 1200px) {
+            .qc-inline-grid {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: nowrap !important;
+            }
+            .col-custom-product  { width: 18%; }
+            .col-custom-qty      { width: 10%; text-align: center; }
+            .col-custom-num      { width: 8%;  text-align: center; }
+            .col-custom-date     { width: 7%;  text-align: center; }
+            .col-custom-kg       { width: 9%;  text-align: center; }
+            .col-custom-batch    { width: 9%;  text-align: center; }
+            .col-custom-expiry   { width: 9%;  text-align: center; }
+            .col-custom-released { width: 10%; text-align: center; }
+            .col-custom-dropdown { width: 16%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top Core Window System Title Header Bar -->
+    <div class="main-header text-center py-3 shadow-sm">
+        <h4 class="m-0 text-uppercase fs-6">Nigehban Company: Departmental Workflow for Software System</h4>
+    </div>
+
+    <!-- 2. Pink Workflow System Notice Banner from image_ffc13d.png -->
+    <div class="quarantine-notice-banner text-center py-2.5 px-4 shadow-sm">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>Upon QC approval, the record within the Quarantine Area Form will automatically update, and its status will change to 'Ready for Material Picking'
+    </div>
+
+    <div class="container-fluid my-4 px-3">
+        <!-- 3. Current Department Section Identifier Box (Grey) -->
+        <div class="mb-4">
+            <div class="section-title-grey text-uppercase">
+                <i class="bi bi-boxes me-2"></i>Quarantine Area
+            </div>
+        </div>
+
+        <!-- 4. Main Data Grid Container Row Block (Guaranteed One Single Line) -->
+        <div class="card shadow-sm border-0 mb-5">
+            <div class="card-body bg-white rounded py-3">
+                <div class="row g-2 align-items-center qc-inline-grid">
+                    
+                    <!-- Col 1: Assembly Product (Q C Wali Entry) -->
+                    <div class="col-custom-product border-end">
+                        <div class="meta-label mb-1">Assembly Product</div>
+                        <div class="meta-value text-dark small">SUN STOP CREAM 40GM - MAXITECH PHARMA</div>
+                    </div>
+                    
+                    <!-- Col 2: Quantity To Produce -->
+                    <div class="col-custom-qty border-end">
+                        <div class="meta-label mb-1">Quantity To Produce</div>
+                        <div class="meta-value value-blue">330.0000 pc</div>
+                    </div>
+                    
+                    <!-- Col 3: Job Order Sequence Code Number -->
+                    <div class="col-custom-num border-end">
+                        <div class="meta-label mb-1">JO-Number</div>
+                        <div class="meta-value text-secondary small">JO-007627</div>
+                    </div>
+                    
+                    <!-- Col 4: Initial System Record Date -->
+                    <div class="col-custom-date border-end">
+                        <div class="meta-label mb-1">Issue Date</div>
+                        <div class="meta-value text-dark small">16-06-26</div>
+                    </div>
+
+                    <!-- Col 5: Total Weight Capacity Volume Metric Metric in KG -->
+                    <div class="col-custom-kg border-end">
+                        <div class="meta-label mb-1">Batch Size (KG)</div>
+                        <div class="meta-value text-dark fw-bold small">120 KG</div>
+                    </div>
+
+                    <!-- Col 6: Batch Number (Now showing entry from QC Lab) -->
+                    <div class="col-custom-batch border-end">
+                        <div class="meta-label mb-1">Batch Number</div>
+                        <div class="meta-value text-dark small">BT-99482</div>
+                    </div>
+
+                    <!-- Col 7: Expiry Date (Now showing entry from QC Lab) -->
+                    <div class="col-custom-expiry border-end">
+                        <div class="meta-label mb-1">Expiry Date</div>
+                        <div class="meta-value text-dark small">16-06-28</div>
+                    </div>
+
+                    <!-- Col 8: Post-QC Authorization Release Timestamp Date -->
+                    <div class="col-custom-released border-end">
+                        <div class="meta-label mb-1">Released date</div>
+                        <div class="meta-value text-dark small">17-06-26</div>
+                    </div>
+                    
+                    <!-- Col 9: Action Control Button Dropdown Selection Grid -->
+                    <div class="col-custom-dropdown px-2">
+                        <div class="meta-label mb-1">Current Status</div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-primary w-100 dropdown-toggle fw-semibold py-1.5" 
+                                    type="button" 
+                                    id="quarantineActionMenu" 
+                                    data-bs-toggle="dropdown" 
+                                    aria-expanded="false"
+                                    style="background-color: #4a90e2; border-color: #4a90e2; font-size: 0.78rem;">
+                                <i class="bi bi-menu-button-wide me-1"></i>Released for Picking & filling
+                            </button>
+                            <!-- <ul class="dropdown-menu dropdown-menu-end custom-dropdown-action rounded-3 p-1" aria-labelledby="quarantineActionMenu">
+                                <li>
+                                    <button class="dropdown-item small fw-semibold text-dark py-2" type="button">
+                                        <i class="bi bi-arrow-right-short text-success fs-5 align-middle"></i> Released for Picking & filling
+                                    </button>
+                                </li>
+                            </ul> -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Centered Main Submission Processing Button Core -->
+        <div class="text-center mt-5">
+    <a href="./Productionincharg.html" 
+       class="btn btn-lg shadow rounded-pill text-uppercase text-decoration-none text-white px-4 py-2.5 d-inline-flex align-items-center justify-content-center"
+       style="background-color: #2b6cb0; font-weight: bold; font-size: 0.92rem; border: none; transition: all 0.2s; box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);"
+       onmouseover="this.style.backgroundColor='#1a4975'; this.style.boxShadow='0 6px 12px rgba(43, 108, 176, 0.3)';"
+       onmouseout="this.style.backgroundColor='#2b6cb0'; this.style.boxShadow='0 4px 6px rgba(43, 108, 176, 0.2)';">
+        Submit Batch Execution <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+    </a>
+</div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigehban Company - Quality Control Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Top Navigation Header */
+        .main-header {
+            background-color: #1a365d;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        /* Yellow Informational Alert/Notice Banner */
+        .top-notice-banner {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-bottom: 1px solid #fde68a;
+            font-weight: 500;
+            font-size: 0.88rem;
+        }
+        /* Department Indicator Pill */
+        .section-title {
+            background-color: #374151;
+            color: #ffffff;
+            padding: 6px 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        /* Metadata Labels */
+        .meta-label {
+            font-size: 0.75rem;
+            color: #16a34a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .meta-value {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.85rem;
+        }
+        .value-blue {
+            color: #2563eb;
+            font-weight: 700;
+        }
+        
+        /* Compact Input Fields for Batch & Expiry */
+        .meta-input {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            width: 100%;
+            font-weight: 500;
+            background-color: #ffffff;
+        }
+        .meta-input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Dropdown Action Menu Styling */
+        .custom-dropdown-action {
+            min-width: 150px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+        }
+        .dropdown-menu-qc {
+            max-height: 280px;
+            overflow-y: auto;
+            width: 230px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Central Workspace Area */
+        .workspace-card-info {
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease-in-out;
+        }
+        .icon-box-blueprint {
+            background-color: #dbeafe;
+            color: #2563eb;
+            padding: 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Pink Bottom Alert Text strip */
+        .submit-alert {
+            background-color: #ffeef0;
+            color: #dc3545;
+            border: 1px solid #f8d7da;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        
+        /* Bottom Reverse Button (Red Theme) */
+        .btn-reverse {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 32px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2);
+        }
+        .btn-reverse:hover {
+            background-color: #bd2130;
+            color: white;
+            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.3);
+        }
+        
+        /* Bottom Submit Button (Blue Theme) */
+        .btn-submit {
+            background-color: #2b6cb0;
+            color: white;
+            padding: 10px 32px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+        }
+        .btn-submit:hover {
+            background-color: #1a4975;
+            color: white;
+            box-shadow: 0 6px 12px rgba(43, 108, 176, 0.3);
+        }
+
+        /* Layout Grid Columns Config */
+        @media (min-width: 1200px) {
+            .qc-inline-grid {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: nowrap !important;
+            }
+            .qc-col-custom-product { flex: 1; min-width: 160px; }
+            .qc-col-custom-qty     { width: 9%; text-align: center; }
+            .qc-col-custom-num     { width: 8%; text-align: center; }
+            .qc-col-custom-date    { width: 8%; text-align: center; }
+            .qc-col-custom-kg      { width: 7%; text-align: center; }
+            .qc-col-custom-inputs  { width: 14%; }
+            .qc-col-custom-reason  { width: 16%; } 
+            .qc-col-custom-status  { width: 9%; text-align: center; }
+            .qc-col-custom-actions { width: 9%; text-align: center; }
+            .qc-col-custom-history { width: 8%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-header text-center py-3 shadow-sm">
+        <h4 class="m-0 text-uppercase fs-6">Nigehban Company: Departmental Workflow for Software System</h4>
+    </div>
+
+    <div class="top-notice-banner text-center py-2 px-3 shadow-sm">
+        <i class="bi bi-info-circle-fill me-2"></i>After submission, the details will be shared with everyone, and the status will update to 'Issued To'. Only the assigned recipient is authorized to change this status.
+    </div>
+
+    <div class="container-fluid my-4 px-3">
+        <div class="mb-3">
+            <div class="section-title text-uppercase">
+                <i class="bi bi-microscope me-2"></i>Quality Control (QC) Lab
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body bg-white rounded py-3">
+                <div class="row g-2 align-items-center qc-inline-grid">
+                    
+                    <div class="qc-col-custom-product border-end">
+                        <div class="meta-label mb-1">Assembly Product</div>
+                        <div class="meta-value small">SUN STOP CREAM 40GM - MAXITECH PHARMA</div>
+                    </div>
+                    
+                    <div class="qc-col-custom-qty border-end">
+                        <div class="meta-label mb-1">Quantity To Produce</div>
+                        <div class="meta-value value-blue">330.0000 pc</div>
+                    </div>
+                    
+                    <div class="qc-col-custom-num border-end">
+                        <div class="meta-label mb-1">JO-Number</div>
+                        <div class="meta-value text-secondary small">JO-007627</div>
+                    </div>
+                    
+                    <div class="qc-col-custom-date border-end">
+                        <div class="meta-label mb-1">Issue Date</div>
+                        <div class="meta-value text-dark small">16-06-2026</div>
+                    </div>
+
+                    <div class="qc-col-custom-kg border-end">
+                        <div class="meta-label mb-1">Batch Size (KG)</div>
+                        <div class="meta-value text-dark small">120 KG</div>
+                    </div>
+
+                    <div class="qc-col-custom-inputs border-end px-2">
+                        <div class="row g-1">
+                            <div class="col-6">
+                                <label class="meta-label d-block mb-1" style="font-size: 0.65rem;">Batch Number</label>
+                                <input type="text" class="meta-input" placeholder="Manual Entry">
+                            </div>
+                            <div class="col-6">
+                                <label class="meta-label d-block mb-1" style="font-size: 0.65rem;">Expiry Date</label>
+                                <input type="text" class="meta-input" placeholder="Manual Entry">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="qcDeviationReasonCol" class="qc-col-custom-reason border-end px-2" style="display: none;">
+                        <div class="meta-label mb-1">Deviation Reason</div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary w-100 dropdown-toggle fw-medium py-1.5 text-truncate" 
+                                    type="button" 
+                                    id="qcImageReasonMenu" 
+                                    data-bs-toggle="dropdown" 
+                                    aria-expanded="false"
+                                    style="font-size: 0.75rem; text-align: left; background-color: #f8fafc;">
+                                <span>No Deviation</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-qc rounded-3 p-1 text-wrap" aria-labelledby="qcImageReasonMenu">
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('No Deviation', 'Released', 'success')"><i class="bi bi-patch-check text-success me-2"></i> No Deviation</button></li>
+                                <li><hr class="dropdown-divider my-1"></li>
+                                <li><h6 class="dropdown-header text-uppercase text-xs fw-bold text-secondary px-2 my-0">From Lab Sheets</h6></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to low viscosity', 'Hold', 'danger')"><i class="bi bi-droplet me-2 text-danger"></i> Due to low viscosity</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to high viscosity', 'Hold', 'danger')"><i class="bi bi-droplet-half me-2 text-danger"></i> Due to high viscosity</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to high pH', 'Hold', 'danger')"><i class="bi bi-capsule me-2 text-warning"></i> Due to high pH</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to low pH', 'Hold', 'danger')"><i class="bi bi-capsule-thumbnail me-2 text-warning"></i> Due to low pH</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Specific gravity failed', 'Hold', 'danger')"><i class="bi bi-speedometer2 me-2 text-danger"></i> Specific gravity failed</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to color variations', 'Hold', 'danger')"><i class="bi bi-palette me-2 text-info"></i> Due to color variations</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Due to texture issues', 'Hold', 'danger')"><i class="bi bi-fingerprint me-2 text-info"></i> Due to texture</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Crystals/particles observed', 'Hold', 'danger')"><i class="bi bi-exclamation-triangle me-2 text-danger"></i> Crystals/particles</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Clarity issues', 'Hold', 'danger')"><i class="bi bi-eye-slash me-2 text-secondary"></i> Clarity issues</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Fragrance issue', 'Hold', 'danger')"><i class="bi bi-wind me-2 text-warning"></i> Fragrance issue</button></li>
+                                <li><button class="dropdown-item small py-1.5" type="button" onclick="selectDeviation('Burning issue', 'Hold', 'danger')"><i class="bi bi-fire me-2 text-danger"></i> Burning issue</button></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="qc-col-custom-status border-end px-1">
+                        <div class="meta-label mb-1">Current Status</div>
+                        <span id="qcStatusLiveBadge" class="badge bg-success-subtle text-success-emphasis border border-success fw-bold px-1 py-2 d-block text-truncate" style="border-radius: 6px; font-size: 0.8rem;">
+                            <i class="bi bi-check-circle-fill me-1"></i> Released
+                        </span>
+                    </div>
+                    
+                    <div class="qc-col-custom-actions border-end px-1">
+                        <div class="meta-label mb-1">Actions</div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary w-100 dropdown-toggle fw-semibold py-1.5" 
+                                    type="button" 
+                                    id="qcWorkflowActionsMenu" 
+                                    data-bs-toggle="dropdown" 
+                                    aria-expanded="false"
+                                    style="color: #2563eb; border-color: #cbd5e1; font-size: 0.78rem;">
+                                <i class="bi bi-menu-button-wide me-1"></i> Verdict
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end custom-dropdown-action" aria-labelledby="qcWorkflowActionsMenu">
+                                <li>
+                                    <button class="dropdown-item small fw-medium text-success" type="button" onclick="triggerStatusShift('Released', 'success')">
+                                        <i class="bi bi-circle-fill me-2" style="font-size: 0.65rem;"></i> Released
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="dropdown-item small fw-medium text-warning" type="button" onclick="triggerStatusShift('Pending', 'warning')">
+                                        <i class="bi bi-circle-fill me-2" style="font-size: 0.65rem;"></i> Fail
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="dropdown-item small fw-medium text-danger" type="button" onclick="triggerStatusShift('Hold', 'danger')">
+                                        <i class="bi bi-circle-fill me-2" style="font-size: 0.65rem;"></i> Hold
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="qc-col-custom-history px-1">
+                        <div class="meta-label mb-1">Hold History</div>
+                        <button type="button" class="btn btn-sm btn-outline-dark w-100 py-1.5 fw-semibold" style="font-size: 0.78rem; border-radius: 6px; border-color: #cbd5e1;">
+                            <i class="bi bi-clock-history text-danger me-1"></i> View Logs
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="dynamicImageContainer" style="display: none;">
+            <div class="row g-4 justify-content-center my-4">
+                <div class="col-lg-8">
+                    <div class="card workspace-card-info" id="statusGuidanceCard">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box-blueprint" id="guidanceIconBox">
+                                    <i class="bi bi-arrow-left-right fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1" id="guidanceHeaderTitle">Quality Control Verification Process</h6>
+                                    <p class="text-secondary small mb-0" style="line-height: 1.5;" id="guidanceDescriptionText">
+                                        Upon submission, the record will be automatically routed to the Quality Control (QC) Lab for verification and approval.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <div class="submit-alert d-inline-block px-5 py-2 rounded-pill shadow-sm mb-4 text-uppercase">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>Please double check actions before routing or submitting execution
+            </div>
+            
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-reverse shadow text-uppercase">
+                    <i class="bi bi-arrow-counterclockwise me-2"></i> Reverse to Production Dept
+                </button>
+                
+                <div>
+                    <a href="./QuarantineArea.html" class="btn btn-submit btn-lg shadow rounded-pill text-uppercase text-decoration-none text-white px-4 py-2.5 d-inline-flex align-items-center justify-content-center">
+                        Submit Batch Execution <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Page Load par pehle se saved values check karne ka function
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedStatus = localStorage.getItem('qc_status') || 'Released';
+            const savedTheme = localStorage.getItem('qc_theme') || 'success';
+            const savedReason = localStorage.getItem('qc_deviation_reason') || 'No Deviation';
+
+            // UI updating state setup
+            document.getElementById('qcImageReasonMenu').querySelector('span').innerText = savedReason;
+            triggerStatusShift(savedStatus, savedTheme, false); // false passes initialization without reset
+        });
+
+        function selectDeviation(reasonText, statusName, uiTheme) {
+            document.getElementById('qcImageReasonMenu').querySelector('span').innerText = reasonText;
+            localStorage.setItem('qc_deviation_reason', reasonText);
+            triggerStatusShift(statusName, uiTheme, true);
+        }
+
+        function triggerStatusShift(statusName, uiTheme, userAction = true) {
+            const statusBadge = document.getElementById('qcStatusLiveBadge');
+            const infoCardFrame = document.getElementById('statusGuidanceCard');
+            const iconContainer = document.getElementById('guidanceIconBox');
+            const titleBlock = document.getElementById('guidanceHeaderTitle');
+            const textDescBlock = document.getElementById('guidanceDescriptionText');
+            
+            const dynamicBox = document.getElementById('dynamicImageContainer');
+            const deviationCol = document.getElementById('qcDeviationReasonCol');
+            
+            // Save current status values state globally
+            if(userAction) {
+                localStorage.setItem('qc_status', statusName);
+                localStorage.setItem('qc_theme', uiTheme);
+            }
+
+            if (uiTheme === 'success') {
+                statusBadge.className = "badge bg-success-subtle text-success-emphasis border border-success fw-bold px-1 py-2 d-block text-truncate";
+                statusBadge.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ${statusName}`;
+                
+                deviationCol.style.display = "none";
+                dynamicBox.style.display = "none";
+                
+                if(userAction) {
+                    document.getElementById('qcImageReasonMenu').querySelector('span').innerText = "No Deviation";
+                    localStorage.setItem('qc_deviation_reason', 'No Deviation');
+                }
+            } 
+            else if (uiTheme === 'warning') {
+                statusBadge.className = "badge bg-warning-subtle text-warning-emphasis border border-warning fw-bold px-1 py-2 d-block text-truncate";
+                statusBadge.innerHTML = `<i class="bi bi-exclamation-circle-fill me-1"></i> ${statusName}`;
+                
+                infoCardFrame.style.borderLeft = "4px solid #f59e0b";
+                iconContainer.className = "p-3 rounded-3 bg-warning-subtle text-warning";
+                iconContainer.innerHTML = `<i class="bi bi-exclamation-circle fs-4"></i>`;
+                titleBlock.innerText = "Batch Review in Progress";
+                textDescBlock.innerHTML = "This batch is currently set to Pending awaiting final documentation validation metrics.";
+                
+                deviationCol.style.display = "block";
+                dynamicBox.style.display = "block";
+            } 
+            else if (uiTheme === 'danger') {
+                statusBadge.className = "badge bg-danger-subtle text-danger-emphasis border border-danger fw-bold px-1 py-2 d-block text-truncate";
+                statusBadge.innerHTML = `<i class="bi bi-dash-circle-fill me-1"></i> ${statusName}`;
+                
+                infoCardFrame.style.borderLeft = "4px solid #ef4444";
+                iconContainer.className = "p-3 rounded-3 bg-danger-subtle text-danger";
+                iconContainer.innerHTML = `<i class="bi bi-exclamation-triangle fs-4"></i>`;
+                titleBlock.innerText = "When a batch is placed 'On Hold'";
+                textDescBlock.innerHTML = "<strong>Mandatory Protocol:</strong> A mandatory checklist or custom logging parameter failure has occurred. Review deviation reasons above.";
+                
+                deviationCol.style.display = "block";
+                dynamicBox.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
